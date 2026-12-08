@@ -1528,8 +1528,16 @@ LJ8gCHKBOJy9dW62DcRWw6zzlTtt9y18/Btx0Hpawg==
         for (concurrent, expected_connections) in test_cases {
             let barrier = concurrent.then(|| Arc::new(Barrier::new(REQUESTS)));
             let (url, connections) = start_counting_server(barrier).await;
-            let http =
-                HTTP::new(HTTP_SCHEME, None, 0, true, Duration::from_secs(600), true).unwrap();
+            let http = HTTP::new(
+                HTTP_SCHEME,
+                None,
+                0,
+                true,
+                Duration::from_secs(600),
+                true,
+                None,
+            )
+            .unwrap();
             let request = || {
                 http.get(GetRequest {
                     task_id: "test".to_string(),
@@ -1754,7 +1762,16 @@ LJ8gCHKBOJy9dW62DcRWw6zzlTtt9y18/Btx0Hpawg==
     async fn stat_fails_within_the_connect_timeout_when_the_server_does_not_accept() {
         install_crypto_provider().unwrap();
         let (url, _listener, _streams) = start_full_backlog_server().await;
-        let http = HTTP::new(HTTP_SCHEME, None, 0, true, Duration::from_secs(600), true).unwrap();
+        let http = HTTP::new(
+            HTTP_SCHEME,
+            None,
+            0,
+            true,
+            Duration::from_secs(600),
+            true,
+            None,
+        )
+        .unwrap();
 
         let started_at = Instant::now();
         let stat = http
@@ -1862,7 +1879,7 @@ LJ8gCHKBOJy9dW62DcRWw6zzlTtt9y18/Btx0Hpawg==
 
     #[tokio::test]
     async fn https_requests_verify_the_server_cert_with_tls_client_config() {
-        install_crypto_provider();
+        install_crypto_provider().unwrap();
 
         let test_cases: Vec<(&str, bool)> = vec![(CA_CERT, true), (WRONG_CA_CERT, false)];
 
@@ -2190,8 +2207,16 @@ LJ8gCHKBOJy9dW62DcRWw6zzlTtt9y18/Btx0Hpawg==
                 .mount(&server)
                 .await;
 
-            let http =
-                HTTP::new(HTTP_SCHEME, None, 1, true, Duration::from_secs(600), true).unwrap();
+            let http = HTTP::new(
+                HTTP_SCHEME,
+                None,
+                1,
+                true,
+                Duration::from_secs(600),
+                true,
+                None,
+            )
+            .unwrap();
             let url = format!("{}/redirect", server.uri());
             for expected_status in [StatusCode::OK, expected_status] {
                 let response = http
@@ -2272,8 +2297,16 @@ LJ8gCHKBOJy9dW62DcRWw6zzlTtt9y18/Btx0Hpawg==
                 .mount(&server)
                 .await;
 
-            let http =
-                HTTP::new(HTTP_SCHEME, None, 1, true, Duration::from_secs(600), true).unwrap();
+            let http = HTTP::new(
+                HTTP_SCHEME,
+                None,
+                1,
+                true,
+                Duration::from_secs(600),
+                true,
+                None,
+            )
+            .unwrap();
             let url = format!("{}/redirect", server.uri());
             for expected_status in [StatusCode::OK, expected_status] {
                 let response = http

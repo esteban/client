@@ -384,7 +384,7 @@ Z+yQ5jhu/fmSBNhqO/8Lp+Y=
 
     #[test]
     fn verified_client_config_requires_valid_ca_certs() {
-        install_crypto_provider();
+        install_crypto_provider().unwrap();
 
         let test_cases: Vec<(Vec<CertificateDer<'static>>, bool)> = vec![
             (load_certs_from_pem(SERVER_CERT).unwrap(), true),
